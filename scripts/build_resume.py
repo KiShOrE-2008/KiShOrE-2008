@@ -7,7 +7,7 @@ import base64
 import hashlib
 import json
 
-from theme import ASSETS, EDGE, INK, KRAFT, MANILA, PAPER, RED, ROOT, esc, svg, tag
+from theme import ASSETS, EDGE, INK, KRAFT, MANILA, PAPER, ACCENT, ROOT, esc, svg, tag
 
 GITHUB = "KiShOrE-2008"
 GENESIS = "0" * 64
@@ -46,6 +46,24 @@ ENTRIES = [
      "notes": ["Built a two-sided parking marketplace with map search, time-slot booking, online payments and QR passes, shipped as a website and an Android app from one React codebase.",
                "Secured bookings, payments and payouts with row-level security and server-side functions, giving clients no write access to those tables.",
                "Implemented owner payouts through Razorpay Route, held for 24 hours after each booking ends."]},
+    {"kind": "project", "when": "Oct 2026", "short": "Oct 2026", "repo": "Netguard-NOC",
+     "title": "Netguard NOC: network failure prediction", "tag_title": "Netguard NOC",
+     "org": "Python, scikit-learn, SQLite, REST APIs", "tag_org": "Failure prediction pipeline",
+     "notes": ["Developed a machine learning pipeline that predicts router and switch failures 12 hours ahead using telemetry and traffic metrics.",
+               "Prevented target leakage with per-device 60/20/20 time-based splits and a 12-step purge at each boundary."]},
+    {"kind": "project", "when": "Nov 2026 – present", "short": "Nov 2026", "url": "https://ethunaivan.in",
+     "title": "e-Thunaivan: application tracking for e-service shops", "tag_title": "e-Thunaivan",
+     "org": "React, Node.js, PostgreSQL, AWS, Android", "tag_org": "Live at ethunaivan.in",
+     "notes": ["Built a live web platform and Android app, in Tamil and English, that helps e-service shops track the government applications they file for customers.",
+               "Checks application status on TNeDistrict, reads updates from the shop's mailbox over IMAP and sends WhatsApp and SMS reminders.",
+               "Encrypts Aadhaar numbers and backups, keeps each shop's data separate and reads uploaded files in the browser.",
+               "Live since December 2026, in a trial with 5 shops. Source code available on request."]},
+]
+
+MORE = [
+    ("RiskGuard AI", "RiskGuard", "Payment-fraud scoring with XGBoost, Isolation Forest and a device and IP graph (Razorpay hackathon)"),
+    ("GitQuest", "GitQuest", "Learn Git through story missions with a live commit graph"),
+    ("Password Checker", "Password_Checker", "Entropy, pattern detection and crack-time estimates in Python"),
 ]
 
 SKILLS = [
@@ -91,7 +109,7 @@ def hero():
     photo = base64.b64encode((ROOT / "scripts" / "photo.jpg").read_bytes()).decode()
     rows = [("Based in", "Chennai, Tamil Nadu, India"),
             ("Studying", "B.Tech IT, Chennai Institute of Technology"),
-            ("Builds", "Full-stack apps, network monitors, security tools")]
+            ("Building", "e-Thunaivan, live at ethunaivan.in")]
     typed = "".join(
         f'<text x="72" y="{258 + i * 31}" font-size="18.5" opacity=".72">{a}</text>'
         f'<text x="176" y="{258 + i * 31}" font-size="18.5">{esc(b)}</text>'
@@ -115,31 +133,33 @@ def hero():
 </g>
 <path d="M758 92V30a13 13 0 0 1 26 0v74a8 8 0 0 1-16 0V40" fill="none" stroke="#68717F" stroke-width="3.5" stroke-linecap="round"/>
 <g transform="translate(590 364) rotate(-3) scale(.86)"><g class="stamp">
-<rect x="-188" y="-29" width="376" height="58" rx="5" fill="none" stroke="{RED}" stroke-width="4"/>
-<rect x="-182" y="-23" width="364" height="46" rx="3" fill="none" stroke="{RED}" stroke-width="1.5"/>
-<text class="st" y="11" font-size="31" text-anchor="middle" letter-spacing="1" style="fill:{RED}">OPEN TO INTERNSHIPS</text>
+<rect x="-188" y="-29" width="376" height="58" rx="5" fill="none" stroke="{ACCENT}" stroke-width="4"/>
+<rect x="-182" y="-23" width="364" height="46" rx="3" fill="none" stroke="{ACCENT}" stroke-width="1.5"/>
+<text class="st" y="11" font-size="31" text-anchor="middle" letter-spacing="1" style="fill:{ACCENT}">OPEN TO INTERNSHIPS</text>
 </g></g>"""
     css = """.stamp{transform-box:fill-box;transform-origin:center;opacity:.9;animation:thump .32s cubic-bezier(.3,1.4,.6,1) .5s backwards}
 @keyframes thump{from{opacity:0;transform:scale(1.7)}}
 @media (prefers-reduced-motion:reduce){.stamp{animation:none}}"""
     label = ("Case-file style header for Kishore K V, B.Tech IT student in Chennai, with a clipped photo "
-             "and a red stamp reading open to internships.")
+             "and an orange stamp reading open to internships.")
     return svg(960, 424, body, label, css)
 
 
 def chain_svg(chain):
     tw, th, gap = 280, 176, 34
     xs = [24, 24 + tw + gap, 24 + 2 * (tw + gap)]
-    pos = [(xs[0], 66), (xs[1], 66), (xs[2], 66), (xs[2], 276), (xs[1], 276), (xs[0], 276)]
-    out = [f'<rect width="960" height="478" rx="10" fill="{KRAFT}" filter="url(#grain)"/>',
+    pos = [(xs[2 - i % 3 if (i // 3) % 2 else i % 3], 66 + (i // 3) * (th + gap)) for i in range(len(ENTRIES))]
+    rows = (len(ENTRIES) + 2) // 3
+    height = 66 + rows * th + (rows - 1) * gap + 24
+    out = [f'<rect width="960" height="{height}" rx="10" fill="{KRAFT}" filter="url(#grain)"/>',
            f'<text x="26" y="44" class="st" font-size="27" style="fill:{PAPER}">Chain of custody</text>',
            f'<text x="934" y="43" font-size="17" text-anchor="end" style="fill:{PAPER}">Each entry seals the hash of the one before it</text>']
 
     def link(cx, cy, vertical=False):
         r = 90 if vertical else 0
         return (f'<g transform="translate({cx} {cy}) rotate({r})" fill="none" stroke-width="4">'
-                f'<rect x="-17" y="-7" width="21" height="14" rx="7" stroke="{INK}"/>'
-                f'<rect x="-4" y="-7" width="21" height="14" rx="7" stroke="{RED}"/></g>')
+                f'<rect x="-17" y="-7" width="21" height="14" rx="7" stroke="{PAPER}"/>'
+                f'<rect x="-4" y="-7" width="21" height="14" rx="7" stroke="{ACCENT}"/></g>')
 
     for i, ((x, y), e, c) in enumerate(zip(pos, ENTRIES, chain)):
         t = x + 50
@@ -149,25 +169,26 @@ def chain_svg(chain):
                    f'<text x="{t}" y="{y+92}" font-size="{15 if len(e["tag_org"])<24 else 13.5}">{esc(e["tag_org"])}</text>'
                    f'<path d="M{t} {y+106}H{x+tw-14}" stroke="{INK}" stroke-opacity=".35" stroke-dasharray="2 4"/>'
                    f'<text x="{t}" y="{y+130}" font-size="16" opacity=".78">prev {c["prev"][:12]}</text>'
-                   f'<text x="{t}" y="{y+154}" font-size="16" style="fill:{RED}">hash {c["hash"][:12]}</text>')
-    for i in range(5):
+                   f'<text x="{t}" y="{y+154}" font-size="16" style="fill:{ACCENT}">hash {c["hash"][:12]}</text>')
+    for i in range(len(ENTRIES) - 1):
         (ax, ay), (bx, by) = pos[i], pos[i + 1]
         if ay == by:
             out.append(link((max(ax, bx) + min(ax, bx) + tw) / 2, ay + th / 2))
         else:
             out.append(link(ax + tw / 2, ay + th + (by - ay - th) / 2, True))
 
-    label = "Six career entries from " + ENTRIES[0]["short"] + " to " + ENTRIES[-1]["short"] + " linked as a SHA-256 hash chain."
-    return svg(960, 478, "".join(out), label)
+    label = f'{len(ENTRIES)} career entries from {ENTRIES[0]["short"]} to {ENTRIES[-1]["short"]} linked as a SHA-256 hash chain.'
+    return svg(960, height, "".join(out), label)
 
 
-def badge(text, logo, url, color="14284B"):
+def badge(text, logo, url):
     return (f'<a href="{url}"><img alt="{text}" '
-            f'src="https://img.shields.io/badge/{text.replace(" ", "_")}-{color}?style=for-the-badge&logo={logo}&logoColor=E6C884"/></a>')
+            f'src="https://img.shields.io/badge/{text.replace(" ", "_")}-15140F?style=for-the-badge&logo={logo}&logoColor=D9431A"/></a>')
 
 
 def entry_md(i, e, c):
-    title = f'[{e["title"]}](https://github.com/{GITHUB}/{e["repo"]})' if e.get("repo") else e["title"]
+    link = e.get("url") or (f'https://github.com/{GITHUB}/{e["repo"]}' if e.get("repo") else None)
+    title = f'[{e["title"]}]({link})' if link else e["title"]
     lines = [f"### {title}", "", f'{e["org"]}  ', f'{e["when"]}  ',
              f'<sub>Chain entry {i}, hash <code>{c["hash"][:12]}</code></sub>', ""]
     lines += [f"- {n}" for n in e["notes"]] + [""]
@@ -177,11 +198,12 @@ def entry_md(i, e, c):
 def readme(chain):
     numbered = list(zip(range(1, len(ENTRIES) + 1), ENTRIES, chain))
     md = [
-        f'<p align="center"><img src="assets/hero.svg" width="100%" alt="Kishore K V: B.Tech IT student in Chennai, building full-stack apps, network monitors and security tools. Open to internships."/></p>',
+        f'<p align="center"><img src="assets/hero.svg" width="100%" alt="Kishore K V: B.Tech IT student in Chennai, building e-Thunaivan. Open to internships."/></p>',
         "",
         '<p align="center">',
         badge("Portfolio", "vercel", "https://kishore-kv-portfolio.vercel.app"),
-        badge("LinkedIn", "linkedin", "https://linkedin.com/in/kishore-k-v-090491349"),
+        badge("LinkedIn", "linkedin", "https://www.linkedin.com/in/kishore-k-v-090491349/"),
+        badge("LeetCode", "leetcode", "https://leetcode.com/u/Kishore2008/"),
         badge("Email", "gmail", "mailto:kv.kishorevijay@gmail.com"),
         "</p>",
         "",
@@ -189,11 +211,24 @@ def readme(chain):
         "I work with Java, Spring Boot, React, TypeScript, Python, PostgreSQL and Docker, and I have completed two cybersecurity internships. "
         "I'm looking for software development, networking or cybersecurity internships.",
         "",
+        "## Projects",
+        "",
+    ]
+    for i, e, c in reversed(numbered):
+        if e["kind"] == "project":
+            md += entry_md(i, e, c)
+    md += ["**Also on GitHub**", ""]
+    md += [f"- [{name}](https://github.com/{GITHUB}/{repo}): {what}" for name, repo, what in MORE]
+    md += ["", "## Experience", ""]
+    for i, e, c in numbered:
+        if e["kind"] == "experience":
+            md += entry_md(i, e, c)
+    md += [
         "## Career, as a hash chain",
         "",
-        '<img src="assets/chain.svg" width="100%" alt="Six career entries linked as a SHA-256 hash chain, from B.Tech IT in September 2025 to iDAM in September 2026."/>',
+        f'<img src="assets/chain.svg" width="100%" alt="{len(ENTRIES)} career entries linked as a SHA-256 hash chain, from {ENTRIES[0]["tag_title"]} in {ENTRIES[0]["short"]} to {ENTRIES[-1]["tag_title"]} in {ENTRIES[-1]["short"]}."/>',
         "",
-        "Tracex keeps its audit log tamper-evident by hashing each record together with the one before it, so I did the same with this resume. "
+        "Tracex keeps its audit log tamper-evident by hashing each record together with the one before it, so I did the same with this profile. "
         "Change one word in any entry and every later hash stops matching. "
         "Run `python3 scripts/verify_chain.py` to check it yourself.",
         "",
@@ -212,24 +247,20 @@ def readme(chain):
         "",
         '<img src="assets/stats/heatmap.svg" width="100%" alt="Contribution heatmap for the last year"/>',
         "",
-        "## Experience",
+        "<sub>Drawn by <code>scripts/build_stats.py</code> and refreshed every day by a GitHub Action.</sub>",
         "",
+        "## Skills",
+        "",
+        "| | |",
+        "|---|---|",
     ]
-    for i, e, c in numbered:
-        if e["kind"] == "experience":
-            md += entry_md(i, e, c)
-    md += ["## Projects", ""]
-    for i, e, c in reversed(numbered):
-        if e["kind"] == "project":
-            md += entry_md(i, e, c)
-    md += ["## Education", ""]
+    md += [f"| **{a}** | {b} |" for a, b in SKILLS]
+    md += ["", "## Education", ""]
     for i, e, c in numbered:
         if e["kind"] == "education":
             md += [f'**{e["org"]}**  ', f'{e["title"]}, {e["when"]}, {e["notes"][0]}  ',
                    f'<sub>Chain entry {i}, hash <code>{c["hash"][:12]}</code></sub>', ""]
-    md += ["## Skills", "", "| | |", "|---|---|"]
-    md += [f"| **{a}** | {b} |" for a, b in SKILLS]
-    md += ["", "## Certifications", ""] + [f"- {c}" for c in CERTS]
+    md += ["## Certifications", ""] + [f"- {c}" for c in CERTS]
     md += ["", "## Achievements", ""] + [f"- {a}" for a in ACHIEVEMENTS] + [""]
     return "\n".join(md)
 
@@ -240,8 +271,7 @@ def main():
     (ASSETS / "hero.svg").write_text(hero())
     (ASSETS / "chain.svg").write_text(chain_svg(chain))
     (ROOT / "chain.json").write_text(json.dumps(chain, indent=2, ensure_ascii=False) + "\n")
-    # Legacy generator commented out to preserve the redesigned README.md:
-    # (ROOT / "README.md").write_text(readme(chain))
+    (ROOT / "README.md").write_text(readme(chain))
 
 
 if __name__ == "__main__":

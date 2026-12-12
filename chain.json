@@ -28,5 +28,15 @@
     "text": "Sep 2026 – Oct 2026\niDAM: parking marketplace (web and Android)\nReact, TypeScript, Capacitor, Supabase, PostgreSQL, Razorpay\nBuilt a two-sided parking marketplace with map search, time-slot booking, online payments and QR passes, shipped as a website and an Android app from one React codebase.\nSecured bookings, payments and payouts with row-level security and server-side functions, giving clients no write access to those tables.\nImplemented owner payouts through Razorpay Route, held for 24 hours after each booking ends.",
     "prev": "630fbc9473964f29bb3ed216b4c58758d7cfd4ce6664ec0d84baca38fee43675",
     "hash": "74e6586da694d566ff5a27125f3974be9425fa815619b6181b9fa2da0e8ddde9"
+  },
+  {
+    "text": "Oct 2026\nNetguard NOC: network failure prediction\nPython, scikit-learn, SQLite, REST APIs\nDeveloped a machine learning pipeline that predicts router and switch failures 12 hours ahead using telemetry and traffic metrics.\nPrevented target leakage with per-device 60/20/20 time-based splits and a 12-step purge at each boundary.",
+    "prev": "74e6586da694d566ff5a27125f3974be9425fa815619b6181b9fa2da0e8ddde9",
+    "hash": "5c05c2d77d0eae587bdcfe64f4ad6c061d9ebf42506b7255153508f2310ad960"
+  },
+  {
+    "text": "Nov 2026 – present\ne-Thunaivan: application tracking for e-service shops\nReact, Node.js, PostgreSQL, AWS, Android\nBuilt a live web platform and Android app, in Tamil and English, that helps e-service shops track the government applications they file for customers.\nChecks application status on TNeDistrict, reads updates from the shop's mailbox over IMAP and sends WhatsApp and SMS reminders.\nEncrypts Aadhaar numbers and backups, keeps each shop's data separate and reads uploaded files in the browser.\nLive since December 2026, in a trial with 5 shops. Source code available on request.",
+    "prev": "5c05c2d77d0eae587bdcfe64f4ad6c061d9ebf42506b7255153508f2310ad960",
+    "hash": "e5beb9f948eb2c1a03bb63f7d103e85cdea3d6a45798a68613673cc2b3dd7842"
   }
 ]

@@ -13,11 +13,11 @@ import urllib.request
 from collections import Counter
 from datetime import date, timedelta
 
-from theme import ASSETS, EDGE, FAINT, INK, MANILA, RED, esc, svg, tag
+from theme import ASSETS, EDGE, FAINT, INK, MANILA, ACCENT, esc, svg, tag
 
 USER = "KiShOrE-2008"
 SKIP_REPOS = {USER}
-INKS = ["#38bdf8", "#34d399", "#818cf8", "#f43f5e", "#fbbf24", "#94a3b8"]
+INKS = ["#D9431A", "#15140F", "#E8915F", "#6E6A5E", "#F2C4A4", "#ADA694"]
 
 
 def fetch(url):
@@ -82,7 +82,7 @@ def streak(total, current, longest):
     def block(x, n, name, color=INK):
         return (f'<text x="{x}" y="160" class="st" font-size="66" text-anchor="middle" style="fill:{color}">{n}</text>'
                 f'<text x="{x}" y="196" font-size="19" text-anchor="middle">{name}</text>')
-    body = block(142, total, "12 months") + block(262, current, "day streak", RED) + block(376, longest, "longest")
+    body = block(142, total, "12 months") + block(262, current, "day streak", ACCENT) + block(376, longest, "longest")
     body += f'<path d="M202 108V204M322 108V204" stroke="{INK}" stroke-opacity=".35"/>'
     return card("Contributions and streaks", body, f"{total} contributions in the last 12 months; current streak {current} days; longest {longest} days")
 
@@ -115,7 +115,7 @@ def recent(days, today):
     grid += "".join(f'<path d="M{px(i):.1f} {y1}V{y0}" stroke="{INK}" stroke-opacity=".1"/>' for i in range(0, 30, 3))
     pts = " ".join(f"{px(i):.1f},{py(v):.1f}" for i, v in enumerate(vals))
     peak = vals.index(max(vals))
-    body = (grid + f'<polyline points="{pts}" fill="none" stroke="{RED}" stroke-width="2.6" stroke-linejoin="round"/>'
+    body = (grid + f'<polyline points="{pts}" fill="none" stroke="{ACCENT}" stroke-width="2.6" stroke-linejoin="round"/>'
             f'<text x="{x0}" y="238" font-size="16">{span[0]:%d %b}</text>'
             f'<text x="{x1}" y="238" font-size="16" text-anchor="end">{span[-1]:%d %b}</text>'
             f'<text x="249" y="238" font-size="16" text-anchor="middle">peak {max(vals)} on {span[peak]:%d %b}</text>')
@@ -134,7 +134,7 @@ def heatmap(days, today, total):
         x, y = x0 + wk * pitch, y0 + dow * pitch
         if n:
             level = 0.3 + 0.7 * (min(n, hi) / hi) ** 0.5
-            cells.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2" fill="{INK}" fill-opacity="{level:.2f}"/>')
+            cells.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2" fill="{ACCENT}" fill-opacity="{level:.2f}"/>')
         else:
             cells.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2" fill="none" stroke="{FAINT}"/>')
         if d.month != seen and d.day <= 7 and wk < 52:
