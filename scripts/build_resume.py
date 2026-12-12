@@ -30,29 +30,29 @@ ENTRIES = [
                "Gained exposure to forensic tools including FTK, Oxygen Forensics, Magnet Axiom and Belkasoft.",
                "Examined cybercrime cases involving UPI fraud, mule accounts and SIM-swap attacks."]},
     {"kind": "project", "when": "Jul 2026 – Sep 2026", "short": "Jul 2026", "repo": "Netscope",
-     "title": "NetScope: network discovery and monitoring", "tag_title": "NetScope",
+     "title": "NetScope: network discovery and monitoring", "tag_title": "NetScope", "line": "Finds the devices on a network and alerts when one goes quiet",
      "org": "Java 21, Spring Boot, PostgreSQL, React, WebSockets, Docker", "tag_org": "Network monitoring platform",
      "notes": ["Built a monitoring platform with ICMP and TCP subnet discovery, Nmap scanning, SNMP metrics, automated alerts and live WebSocket updates.",
                "Discovered 22 devices on a /24 test network, with 20 online and 12 reporting SNMP data.",
                "Containerized the application with Docker and tested REST APIs with JUnit and Mockito."]},
     {"kind": "project", "when": "Aug 2026", "short": "Aug 2026", "repo": "Tracex",
-     "title": "Tracex: digital forensics workspace (hackathon, team of 3)", "tag_title": "Tracex",
+     "title": "Tracex: digital forensics workspace (hackathon, team of 3)", "tag_title": "Tracex", "line": "Links suspects, numbers, accounts and places for investigators (hackathon, team of 3)",
      "org": "React, TypeScript, Leaflet", "tag_org": "Digital forensics workspace",
      "notes": ["Built a prototype that links suspects, phone numbers, accounts and locations using entity graphs, geospatial mapping and timelines.",
                "Added SHA-256 evidence hashing and a hash-chained audit log to support chain of custody."]},
     {"kind": "project", "when": "Sep 2026 – Oct 2026", "short": "Sep 2026", "repo": "iDAM",
-     "title": "iDAM: parking marketplace (web and Android)", "tag_title": "iDAM",
+     "title": "iDAM: parking marketplace (web and Android)", "tag_title": "iDAM", "line": "Book parking in someone's unused driveway, on the web and Android",
      "org": "React, TypeScript, Capacitor, Supabase, PostgreSQL, Razorpay", "tag_org": "Parking marketplace",
      "notes": ["Built a two-sided parking marketplace with map search, time-slot booking, online payments and QR passes, shipped as a website and an Android app from one React codebase.",
                "Secured bookings, payments and payouts with row-level security and server-side functions, giving clients no write access to those tables.",
                "Implemented owner payouts through Razorpay Route, held for 24 hours after each booking ends."]},
     {"kind": "project", "when": "Oct 2026", "short": "Oct 2026", "repo": "Netguard-NOC",
-     "title": "Netguard NOC: network failure prediction", "tag_title": "Netguard NOC",
+     "title": "Netguard NOC: network failure prediction", "tag_title": "Netguard NOC", "line": "Predicts which router or switch will fail in the next 12 hours",
      "org": "Python, scikit-learn, SQLite, REST APIs", "tag_org": "Failure prediction pipeline",
      "notes": ["Developed a machine learning pipeline that predicts router and switch failures 12 hours ahead using telemetry and traffic metrics.",
                "Prevented target leakage with per-device 60/20/20 time-based splits and a 12-step purge at each boundary."]},
     {"kind": "project", "when": "Nov 2026 – present", "short": "Nov 2026", "url": "https://ethunaivan.in",
-     "title": "e-Thunaivan: application tracking for e-service shops", "tag_title": "e-Thunaivan",
+     "title": "e-Thunaivan: application tracking for e-service shops", "tag_title": "e-Thunaivan", "line": "Helps e-service shops track their customers' government applications. Live, source on request",
      "org": "React, Node.js, PostgreSQL, AWS, Android", "tag_org": "Live at ethunaivan.in",
      "notes": ["Built a live web platform and Android app, in Tamil and English, that helps e-service shops track the government applications they file for customers.",
                "Checks application status on TNeDistrict, reads updates from the shop's mailbox over IMAP and sends WhatsApp and SMS reminders.",
@@ -67,27 +67,15 @@ MORE = [
 ]
 
 SKILLS = [
-    ("Languages", "Python, Java, JavaScript, TypeScript, C, C++"),
-    ("Frontend", "HTML5, CSS3, React.js, Tailwind CSS, Vite, GSAP"),
-    ("Backend", "Java Spring Boot, Node.js, Express.js, FastAPI, Flask, REST APIs, WebSockets"),
-    ("Databases", "PostgreSQL, MongoDB, MySQL, Supabase"),
-    ("Cybersecurity", "Application security, authentication and authorization, JWT, password hashing, CSRF protection, role-based access control, security auditing, Wireshark, Burp Suite"),
-    ("Networking", "TCP/IP, network discovery, SNMP, Nmap, network monitoring, DNS diagnostics, network telemetry"),
-    ("Mobile", "Android development with Capacitor, QR code integration, third-party API integration"),
-    ("DevOps and tools", "Git, GitHub, Docker, Docker Compose, Linux, Maven, Vercel, VS Code"),
+    ("Build", "Java, Spring Boot, Python, FastAPI, TypeScript, React, Node.js, PostgreSQL, Supabase, Android (Capacitor)"),
+    ("Security and networking", "Kali Linux, Burp Suite, Wireshark, Nmap, SNMP, TCP/IP, JWT, RBAC, OSINT, FTK, Magnet Axiom"),
+    ("Tools", "Git, Docker, Linux, Maven, Vercel"),
 ]
 
-CERTS = [
-    "Python Essentials 1 and 2, Cisco Networking Academy (2025, 2026)",
-    "Introduction to Cybersecurity, Cisco (Dec 2025)",
-    "Cybersecurity Job Simulation, Forage and Mastercard (May 2026)",
-    "Python (Basic), HackerRank (Feb 2026)",
-    "Cybersecurity Career Starter, Hack & Fix (Jan 2026)",
-]
-
-ACHIEVEMENTS = [
-    "Solved 255 LeetCode problems with a contest rating of 1551 across 27 contests.",
-    "Ranked Top 20 in the CyberStrike’26 CTF and Top 60 in the Into The Void CTF.",
+HIGHLIGHTS = [
+    "255 LeetCode problems solved, contest rating 1551",
+    "Top 20 in the CyberStrike’26 CTF, Top 60 in Into The Void",
+    "Cisco Python Essentials 1 and 2, Introduction to Cybersecurity",
 ]
 
 
@@ -186,17 +174,14 @@ def badge(text, logo, url):
             f'src="https://img.shields.io/badge/{text.replace(" ", "_")}-15140F?style=for-the-badge&logo={logo}&logoColor=D9431A"/></a>')
 
 
-def entry_md(i, e, c):
-    link = e.get("url") or (f'https://github.com/{GITHUB}/{e["repo"]}' if e.get("repo") else None)
-    title = f'[{e["title"]}]({link})' if link else e["title"]
-    lines = [f"### {title}", "", f'{e["org"]}  ', f'{e["when"]}  ',
-             f'<sub>Chain entry {i}, hash <code>{c["hash"][:12]}</code></sub>', ""]
-    lines += [f"- {n}" for n in e["notes"]] + [""]
-    return lines
-
-
 def readme(chain):
-    numbered = list(zip(range(1, len(ENTRIES) + 1), ENTRIES, chain))
+    projects = [e for e in reversed(ENTRIES) if e["kind"] == "project"]
+    jobs = [e for e in ENTRIES if e["kind"] == "experience"]
+
+    def link(e):
+        url = e.get("url") or f'https://github.com/{GITHUB}/{e["repo"]}'
+        return f'[{e["tag_title"]}]({url})'
+
     md = [
         f'<p align="center"><img src="assets/hero.svg" width="100%" alt="Kishore K V: B.Tech IT student in Chennai, building e-Thunaivan. Open to internships."/></p>',
         "",
@@ -207,61 +192,40 @@ def readme(chain):
         badge("Email", "gmail", "mailto:kv.kishorevijay@gmail.com"),
         "</p>",
         "",
-        "B.Tech Information Technology student building full-stack web and Android applications, network monitoring tools and security software. "
-        "I work with Java, Spring Boot, React, TypeScript, Python, PostgreSQL and Docker, and I have completed two cybersecurity internships. "
-        "I'm looking for software development, networking or cybersecurity internships.",
+        "I build full-stack web and Android apps, network monitoring tools and security software, "
+        "and I'm looking for software, networking or cybersecurity internships.",
         "",
         "## Projects",
         "",
+        "| | What it does | Built with |",
+        "|---|---|---|",
     ]
-    for i, e, c in reversed(numbered):
-        if e["kind"] == "project":
-            md += entry_md(i, e, c)
-    md += ["**Also on GitHub**", ""]
-    md += [f"- [{name}](https://github.com/{GITHUB}/{repo}): {what}" for name, repo, what in MORE]
-    md += ["", "## Experience", ""]
-    for i, e, c in numbered:
-        if e["kind"] == "experience":
-            md += entry_md(i, e, c)
+    md += [f'| **{link(e)}** | {e["line"]} | {e["org"]} |' for e in projects]
+    md += ["", "Also: " + " · ".join(f"[{name}](https://github.com/{GITHUB}/{repo})" for name, repo, _ in MORE), ""]
+    md += ["## Experience", ""]
+    md += [f'- **{e["title"]}**, {e["tag_org"]}, {e["when"]}' for e in reversed(jobs)]
     md += [
+        "",
         "## Career, as a hash chain",
         "",
         f'<img src="assets/chain.svg" width="100%" alt="{len(ENTRIES)} career entries linked as a SHA-256 hash chain, from {ENTRIES[0]["tag_title"]} in {ENTRIES[0]["short"]} to {ENTRIES[-1]["tag_title"]} in {ENTRIES[-1]["short"]}."/>',
         "",
-        "Tracex keeps its audit log tamper-evident by hashing each record together with the one before it, so I did the same with this profile. "
-        "Change one word in any entry and every later hash stops matching. "
-        "Run `python3 scripts/verify_chain.py` to check it yourself.",
+        "Like Tracex's audit log, each entry seals the hash of the one before it. Check it with `python3 scripts/verify_chain.py`.",
         "",
-        "## GitHub stats",
+        "## GitHub",
         "",
-        "<table>",
-        "<tr>",
-        '<td width="50%"><img src="assets/stats/activity.svg" width="100%" alt="GitHub activity totals"/></td>',
+        "<table><tr>",
         '<td width="50%"><img src="assets/stats/streak.svg" width="100%" alt="Contribution streaks"/></td>',
-        "</tr>",
-        "<tr>",
         '<td width="50%"><img src="assets/stats/languages.svg" width="100%" alt="Most used languages"/></td>',
-        '<td width="50%"><img src="assets/stats/recent.svg" width="100%" alt="Daily contributions over the last 30 days"/></td>',
-        "</tr>",
-        "</table>",
+        "</tr></table>",
         "",
         '<img src="assets/stats/heatmap.svg" width="100%" alt="Contribution heatmap for the last year"/>',
         "",
-        "<sub>Drawn by <code>scripts/build_stats.py</code> and refreshed every day by a GitHub Action.</sub>",
-        "",
         "## Skills",
         "",
-        "| | |",
-        "|---|---|",
     ]
-    md += [f"| **{a}** | {b} |" for a, b in SKILLS]
-    md += ["", "## Education", ""]
-    for i, e, c in numbered:
-        if e["kind"] == "education":
-            md += [f'**{e["org"]}**  ', f'{e["title"]}, {e["when"]}, {e["notes"][0]}  ',
-                   f'<sub>Chain entry {i}, hash <code>{c["hash"][:12]}</code></sub>', ""]
-    md += ["## Certifications", ""] + [f"- {c}" for c in CERTS]
-    md += ["", "## Achievements", ""] + [f"- {a}" for a in ACHIEVEMENTS] + [""]
+    md += [f"**{a}:** {b}  " for a, b in SKILLS]
+    md += ["", "## Highlights", ""] + [f"- {h}" for h in HIGHLIGHTS] + [""]
     return "\n".join(md)
 
 
