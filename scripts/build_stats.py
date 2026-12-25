@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Writes the cards in assets/stats/ from public GitHub data.
 
-Uses the REST API (set GITHUB_TOKEN for a higher rate limit) and ghchart.rshah.org for daily
-contribution counts. Any failed request stops the run before a card is written, so the
+Uses the REST API (set GITHUB_TOKEN for a higher rate limit) and the public contributions page
+for daily contribution counts. Any failed request stops the run before a card is written, so the
 last good cards stay in place.
 """
 import json
@@ -39,15 +39,25 @@ def count(path, q):
 
 
 def calendar():
-    """Returns {date: contributions} for the last year."""
-    raw = fetch(f"https://ghchart.rshah.org/14284B/{USER}")
+    """Returns {date: contributions} for the last year.
+
+    Each day's cell only holds a colour level (0-4); the real count is in its tooltip.
+    """
+    raw = fetch(f"https://github.com/users/{USER}/contributions")
+    cells = {}
+    for cell in re.findall(r"<td[^>]*data-date=[^>]*>", raw):
+        cell_id = re.search(r'\bid="([^"]+)"', cell).group(1)
+        cells[cell_id] = date.fromisoformat(re.search(r'data-date="([\d-]+)"', cell).group(1))
     days = {}
-    for tag_text in re.findall(r"<rect[^>]*data-score[^>]*>", raw):
-        score = re.search(r'data-score="(\d+)"', tag_text).group(1)
-        day = re.search(r'data-date="([\d-]+)"', tag_text).group(1)
-        days[date.fromisoformat(day)] = int(score)
-    if len(days) < 300:
-        raise RuntimeError(f"Contribution chart looks wrong: only {len(days)} days found")
+    for cell_id, text in re.findall(r'<tool-tip[^>]*\bfor="([^"]+)"[^>]*>([^<]*)', raw):
+        if cell_id in cells:
+            n = re.match(r"\s*([\d,]+) contribution", text)
+            days[cells[cell_id]] = int(n.group(1).replace(",", "")) if n else 0
+    if len(days) < 300 or len(days) != len(cells):
+        raise RuntimeError(f"Contribution page looks wrong: {len(days)} counts for {len(cells)} days")
+    shown = re.search(r"([\d,]+)\s+contributions?\s+in the last year", raw)
+    if not shown or int(shown.group(1).replace(",", "")) != sum(days.values()):
+        raise RuntimeError("Daily counts don't add up to the total GitHub shows")
     return dict(sorted(days.items()))
 
 
