@@ -1,4 +1,4 @@
-"""Shared look for every generated SVG: paper and orange, matching the portfolio site."""
+"""Shared look for every generated SVG: the portfolio site's oscilloscope, in paper and orange."""
 import base64
 from pathlib import Path
 from xml.sax.saxutils import escape as esc
@@ -6,51 +6,43 @@ from xml.sax.saxutils import escape as esc
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 
-INK = "#15140F"
-ACCENT = "#D9431A"
-MANILA = "#E6E0D1"
-EDGE = "#B9B19E"
-KRAFT = "#15140F"
+# On paper
 PAPER = "#F1EEE6"
-FAINT = "#15140F33"
+PANEL = "#E7E3D8"
+INK = "#15140F"
+MUTED = "#5A574E"
+RULE = "#CFC9BA"
+ACCENT = "#D9431A"
+ACCENT_TEXT = "#B83510"  # Deep enough for small text on paper.
+
+# On the dark band
+BAND = "#15140F"
+BAND_CARD = "#1F1E19"
+BAND_RULE = "#3A3933"
+LIGHT = "#EBE7DC"
+LIGHT_MUTED = "#A8A498"
+GLOW = "#FF6B3D"
+
+FONTS = {"Cond": ("plex-cond", 700), "Mono": ("plex-mono", 400), "MonoM": ("plex-mono-medium", 500)}
 
 
-def _b64(path):
-    return base64.b64encode(Path(path).read_bytes()).decode()
-
-
-def style(extra=""):
-    fonts = ROOT / "scripts" / "fonts"
+def style(extra="", fonts=FONTS):
+    faces = ""
+    for family in fonts:
+        file, weight = FONTS[family]
+        data = base64.b64encode((ROOT / "scripts" / "fonts" / f"{file}.woff2").read_bytes()).decode()
+        faces += f"@font-face{{font-family:{family};font-weight:{weight};src:url(data:font/woff2;base64,{data}) format('woff2')}}\n"
     return f"""<style>
-@font-face{{font-family:Elite;src:url(data:font/woff2;base64,{_b64(fonts / 'elite.woff2')}) format('woff2')}}
-@font-face{{font-family:Stencil;src:url(data:font/woff2;base64,{_b64(fonts / 'stencil.woff2')}) format('woff2')}}
-text{{font-family:Elite,'Courier New',monospace;fill:{INK}}}
-.st{{font-family:Stencil,Impact,sans-serif}}
-{extra}
-</style>"""
+{faces}text{{font-family:Mono,'Courier New',monospace;fill:{INK}}}
+.m{{font-family:MonoM,'Courier New',monospace;font-weight:500}}
+.c{{font-family:Cond,'Arial Narrow',sans-serif;font-weight:700}}
+{extra}</style>"""
 
 
-GRAIN = """<filter id="grain" x="0" y="0" width="100%" height="100%">
-<feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="8"/>
-<feColorMatrix values="0 0 0 0 .2  0 0 0 0 .18  0 0 0 0 .14  0 0 0 .26 -.08"/>
-<feComposite in2="SourceGraphic" operator="in"/>
-<feBlend in2="SourceGraphic" mode="multiply"/>
-</filter>"""
-
-
-def tag_path(x, y, w, h, c=26):
-    """Luggage-style evidence tag: chamfered left corners, punched string hole."""
-    hx, hy = x + 27, y + h / 2
-    return (f"M{x+c} {y}H{x+w-6}q6 0 6 6V{y+h-6}q0 6-6 6H{x+c}L{x} {y+h-c}V{y+c}Z"
-            f"M{hx-8} {hy}a8 8 0 1 0 16 0a8 8 0 1 0-16 0Z")
-
-
-def tag(x, y, w, h, fill=MANILA):
-    hx, hy = x + 27, y + h / 2
-    return (f'<path d="{tag_path(x, y, w, h)}" fill="{fill}" fill-rule="evenodd" stroke="{EDGE}" filter="url(#grain)"/>'
-            f'<circle cx="{hx}" cy="{hy}" r="13" fill="none" stroke="{EDGE}" stroke-width="5"/>')
-
-
-def svg(w, h, body, label, extra=""):
+def svg(w, h, body, label, extra="", fonts=FONTS):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
-            f'role="img" aria-label="{esc(label)}">{style(extra)}<defs>{GRAIN}</defs>{body}</svg>')
+            f'role="img" aria-label="{esc(label)}">{style(extra, fonts)}{body}</svg>')
+
+
+def panel(w, h, fill=PAPER, edge=RULE):
+    return f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="6" fill="{fill}" stroke="{edge}"/>'

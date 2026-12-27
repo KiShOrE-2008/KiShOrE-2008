@@ -13,7 +13,7 @@ import urllib.request
 from collections import Counter
 from datetime import date, timedelta
 
-from theme import ASSETS, EDGE, FAINT, INK, MANILA, ACCENT, esc, svg, tag
+from theme import ACCENT, ACCENT_TEXT, ASSETS, INK, MUTED, RULE, esc, panel, svg
 
 USER = "KiShOrE-2008"
 SKIP_REPOS = {USER}
@@ -79,44 +79,44 @@ def streaks(days, today):
     return current, longest
 
 
-def card(title, body, label, w=460, h=280):
-    head = f'<text x="62" y="46" class="st" font-size="27">{esc(title)}</text>'
-    return svg(w, h, tag(1, 1, w - 2, h - 2) + head + body, label)
+def card(title, body, label, w=460, h=250):
+    head = (f'<text x="24" y="42" class="c" font-size="24">{esc(title)}</text>'
+            f'<path d="M24 58H{w-24}" stroke="{INK}"/>')
+    return svg(w, h, panel(w, h) + head + body, label)
 
 
 def activity(s):
     rows = [("Commits", s["commits"]), ("Pull requests", s["prs"]), ("Merged", s["merged"]),
             ("Public repositories", s["repos"]), ("Stars earned", s["stars"])]
     body = "".join(
-        f'<text x="62" y="{90 + i * 36}" font-size="21">{a}</text>'
-        f'<path d="M62 {98 + i * 36}H436" stroke="{INK}" stroke-opacity=".3" stroke-dasharray="2 4"/>'
-        f'<text x="436" y="{92 + i * 36}" class="st" font-size="27" text-anchor="end">{v}</text>'
+        f'<text x="24" y="{88 + i * 34}" font-size="17" style="fill:{MUTED}">{a}</text>'
+        f'<text x="436" y="{88 + i * 34}" class="m" font-size="19" text-anchor="end">{v}</text>'
         for i, (a, v) in enumerate(rows))
     return card("Activity", body, "; ".join(f"{a}: {v}" for a, v in rows))
 
 
 def streak(total, current, longest):
     def block(x, n, name, color=INK):
-        return (f'<text x="{x}" y="160" class="st" font-size="66" text-anchor="middle" style="fill:{color}">{n}</text>'
-                f'<text x="{x}" y="196" font-size="19" text-anchor="middle">{name}</text>')
-    body = block(142, total, "12 months") + block(262, current, "day streak", ACCENT) + block(376, longest, "longest")
-    body += f'<path d="M202 108V204M322 108V204" stroke="{INK}" stroke-opacity=".35"/>'
+        return (f'<text x="{x}" y="156" class="m" font-size="60" letter-spacing="-3" style="fill:{color}">{n}</text>'
+                f'<text x="{x}" y="192" font-size="16" style="fill:{MUTED}">{name}</text>')
+    body = block(24, total, "12 months") + block(186, current, "day streak", ACCENT) + block(330, longest, "longest")
+    body += f'<path d="M166 92V204M310 92V204" stroke="{RULE}"/>'
     return card("Contributions and streaks", body, f"{total} contributions in the last 12 months; current streak {current} days; longest {longest} days")
 
 
 def languages(sizes):
     top = sizes.most_common(6)
     total = sum(sizes.values())
-    x, bar, legend = 62.0, "", ""
+    x, bar, legend = 24.0, "", ""
     for i, (name, size) in enumerate(top):
         pct = size / total
-        width = 374 * pct
-        bar += f'<rect x="{x:.1f}" y="74" width="{max(width, 2):.1f}" height="22" fill="{INKS[i]}"/>'
+        width = 412 * pct
+        bar += f'<rect x="{x:.1f}" y="78" width="{max(width, 2):.1f}" height="18" fill="{INKS[i]}"/>'
         x += width
-        lx, ly = 62 + (i % 2) * 192, 132 + (i // 2) * 44
-        legend += (f'<rect x="{lx}" y="{ly-14}" width="15" height="15" fill="{INKS[i]}"/>'
-                   f'<text x="{lx+24}" y="{ly}" font-size="19">{esc(name)}</text>'
-                   f'<text x="{lx+24}" y="{ly+20}" font-size="16" opacity=".78">{pct*100:.1f}%</text>')
+        lx, ly = 24 + (i % 2) * 212, 134 + (i // 2) * 38
+        legend += (f'<rect x="{lx}" y="{ly-12}" width="13" height="13" fill="{INKS[i]}"/>'
+                   f'<text x="{lx+22}" y="{ly}" font-size="16">{esc(name)}</text>'
+                   f'<text x="{lx+200}" y="{ly}" font-size="15" text-anchor="end" style="fill:{MUTED}">{pct*100:.1f}%</text>')
     label = ", ".join(f"{n} {s/total*100:.1f}%" for n, s in top)
     return card("Languages", bar + legend, label)
 
@@ -125,17 +125,16 @@ def recent(days, today):
     span = [today - timedelta(days=29 - i) for i in range(30)]
     vals = [days.get(d, 0) for d in span]
     top = max(max(vals), 1)
-    x0, x1, y0, y1 = 62, 436, 214, 78
+    x0, x1, y0, y1 = 24, 436, 200, 76
     px = lambda i: x0 + (x1 - x0) * i / 29
     py = lambda v: y0 - (y0 - y1) * v / top
-    grid = "".join(f'<path d="M{x0} {y}H{x1}" stroke="{INK}" stroke-opacity=".16"/>' for y in range(y1, y0 + 1, 17))
-    grid += "".join(f'<path d="M{px(i):.1f} {y1}V{y0}" stroke="{INK}" stroke-opacity=".1"/>' for i in range(0, 30, 3))
+    grid = "".join(f'<path d="M{x0} {y}H{x1}" stroke="{RULE}"/>' for y in range(y1, y0 + 1, 31))
     pts = " ".join(f"{px(i):.1f},{py(v):.1f}" for i, v in enumerate(vals))
     peak = vals.index(max(vals))
-    body = (grid + f'<polyline points="{pts}" fill="none" stroke="{ACCENT}" stroke-width="2.6" stroke-linejoin="round"/>'
-            f'<text x="{x0}" y="238" font-size="16">{span[0]:%d %b}</text>'
-            f'<text x="{x1}" y="238" font-size="16" text-anchor="end">{span[-1]:%d %b}</text>'
-            f'<text x="249" y="238" font-size="16" text-anchor="middle">peak {max(vals)} on {span[peak]:%d %b}</text>')
+    body = (grid + f'<polyline points="{pts}" fill="none" stroke="{ACCENT}" stroke-width="2.4" stroke-linejoin="round"/>'
+            f'<text x="{x0}" y="228" font-size="14" style="fill:{MUTED}">{span[0]:%d %b}</text>'
+            f'<text x="{x1}" y="228" font-size="14" text-anchor="end" style="fill:{MUTED}">{span[-1]:%d %b}</text>'
+            f'<text x="230" y="228" font-size="14" text-anchor="middle" style="fill:{ACCENT_TEXT}">peak {max(vals)} on {span[peak]:%d %b}</text>')
     return card("Last 30 days", body, f"Daily contributions from {span[0]} to {span[-1]}, peaking at {max(vals)}")
 
 
@@ -143,23 +142,24 @@ def heatmap(days, today, total):
     first = min(days)
     start = first - timedelta(days=(first.weekday() + 1) % 7)
     hi = max(max(days.values()), 1)
-    cell, pitch, x0, y0 = 13, 16.2, 62, 76
+    weeks = (max(days) - start).days // 7 + 1
+    pitch = 912 / weeks
+    cell, x0, y0 = pitch - 3.4, 24, 92
     cells, months, seen = [], [], None
     for d, n in days.items():
         wk = (d - start).days // 7
         dow = (d.weekday() + 1) % 7
         x, y = x0 + wk * pitch, y0 + dow * pitch
-        if n:
-            level = 0.3 + 0.7 * (min(n, hi) / hi) ** 0.5
-            cells.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2" fill="{ACCENT}" fill-opacity="{level:.2f}"/>')
-        else:
-            cells.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2" fill="none" stroke="{FAINT}"/>')
-        if d.month != seen and d.day <= 7 and wk < 52:
-            months.append(f'<text x="{x:.1f}" y="{y0-9}" font-size="15">{d:%b}</text>')
+        level = f'fill="{ACCENT}" fill-opacity="{0.3 + 0.7 * (min(n, hi) / hi) ** 0.5:.2f}"' if n else f'fill="{RULE}" fill-opacity=".55"'
+        cells.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" {level}/>')
+        if d.month != seen and d.day <= 7 and wk < weeks - 1:
+            months.append(f'<text x="{x:.1f}" y="{y0-9}" font-size="14" style="fill:{MUTED}">{d:%b}</text>')
             seen = d.month
-    head = (f'<text x="62" y="34" class="st" font-size="27">Contribution heatmap</text>'
-            f'<text x="944" y="34" font-size="16" text-anchor="end">{total} contributions, refreshed {today:%d %b %Y}</text>')
-    return svg(960, 212, tag(1, 1, 958, 210) + head + "".join(months) + "".join(cells),
+    head = (f'<text x="24" y="42" class="c" font-size="24">Contribution heatmap</text>'
+            f'<text x="936" y="41" font-size="15" text-anchor="end" style="fill:{MUTED}"><tspan class="m" style="fill:{ACCENT_TEXT}">{total}</tspan>'
+            f' contributions, refreshed {today:%d %b %Y}</text><path d="M24 58H936" stroke="{INK}"/>')
+    h = round(y0 + 7 * pitch + 20)
+    return svg(960, h, panel(960, h) + head + "".join(months) + "".join(cells),
                f"{total} contributions in the last 12 months")
 
 
