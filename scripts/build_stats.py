@@ -39,26 +39,33 @@ def count(path, q):
 
 
 def calendar():
-    """Returns {date: contributions} for the last year.
+    """Returns ({date: contributions}, total) for the last year.
 
-    Each day's cell only holds a colour level (0-4); the real count is in its tooltip.
+    Each day's cell only holds a colour level (0-4); the real count is in its tooltip. The total is
+    the one GitHub shows. It can be a little higher than the days added up, because it still
+    includes days from the week that has just dropped off the start of the grid.
     """
     raw = fetch(f"https://github.com/users/{USER}/contributions")
     cells = {}
     for cell in re.findall(r"<td[^>]*data-date=[^>]*>", raw):
         cell_id = re.search(r'\bid="([^"]+)"', cell).group(1)
-        cells[cell_id] = date.fromisoformat(re.search(r'data-date="([\d-]+)"', cell).group(1))
-    days = {}
+        day = date.fromisoformat(re.search(r'data-date="([\d-]+)"', cell).group(1))
+        cells[cell_id] = (day, int(re.search(r'data-level="(\d)"', cell).group(1)))
+    counts = {}
     for cell_id, text in re.findall(r'<tool-tip[^>]*\bfor="([^"]+)"[^>]*>([^<]*)', raw):
-        if cell_id in cells:
-            n = re.match(r"\s*([\d,]+) contribution", text)
-            days[cells[cell_id]] = int(n.group(1).replace(",", "")) if n else 0
-    if len(days) < 300 or len(days) != len(cells):
-        raise RuntimeError(f"Contribution page looks wrong: {len(days)} counts for {len(cells)} days")
+        n = re.match(r"\s*([\d,]+) contribution", text)
+        counts[cell_id] = int(n.group(1).replace(",", "")) if n else 0
+    if len(cells) < 300:
+        raise RuntimeError(f"Contribution page looks wrong: only {len(cells)} days found")
+    # A coloured day must have a count and an empty day must not, or the counts were misread.
+    wrong = [day for cell_id, (day, level) in cells.items()
+             if cell_id not in counts or (level > 0) != (counts[cell_id] > 0)]
+    if wrong:
+        raise RuntimeError(f"Contribution page looks wrong: {len(wrong)} days don't match, first {min(wrong)}")
+    days = {day: counts[cell_id] for cell_id, (day, _) in cells.items()}
     shown = re.search(r"([\d,]+)\s+contributions?\s+in the last year", raw)
-    if not shown or int(shown.group(1).replace(",", "")) != sum(days.values()):
-        raise RuntimeError("Daily counts don't add up to the total GitHub shows")
-    return dict(sorted(days.items()))
+    total = int(shown.group(1).replace(",", "")) if shown else sum(days.values())
+    return dict(sorted(days.items())), total
 
 
 def streaks(days, today):
@@ -158,7 +165,7 @@ def heatmap(days, today, total):
 
 def main():
     today = date.today()
-    days = calendar()
+    days, total = calendar()
     repos = [r for r in api(f"users/{USER}/repos?per_page=100") if r["name"] not in SKIP_REPOS]
     sizes = Counter()
     for r in repos:
@@ -169,7 +176,6 @@ def main():
              "merged": count("issues", f"author:{USER} type:pr is:merged"),
              "repos": len(repos) + 1,
              "stars": sum(r["stargazers_count"] for r in repos)}
-    total = sum(days.values())
     current, longest = streaks(days, today)
     out = ASSETS / "stats"
     out.mkdir(parents=True, exist_ok=True)
